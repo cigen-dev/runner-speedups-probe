@@ -1,0 +1,24 @@
+provider: github
+workflows:
+  ci:
+    jobs:
+      plain:
+        image: ubuntu-24.04
+        steps:
+          - run: { name: Show settings, command: "findmnt -no OPTIONS / && git config --system checkout.workers && cat /etc/apt/apt.conf.d/99cigen && cat /sys/module/overlay/parameters/metacopy" }
+      images:
+        image: ubuntu-24.04-arm
+        steps:
+          - run: { name: Show settings, command: "docker info --format '{{range .DriverStatus}}{{index . 0}}: {{index . 1}} {{end}}' && cat /sys/module/overlay/parameters/metacopy && findmnt -no OPTIONS /" }
+      ram:
+        image: ubuntu-24.04
+        runner_speedups: { docker_ram_disk: 4g, apt: false }
+        steps:
+          - run: { name: Show settings, command: "docker info --format '{{.DockerRootDir}}' && ls /etc/apt/apt.conf.d/ && docker run --rm hello-world" }
+      services:
+        image: ubuntu-24.04
+        github:
+          services:
+            db: { image: "postgres:17", env: { POSTGRES_PASSWORD: x } }
+        steps:
+          - run: { name: Show settings, command: "docker ps && cat /sys/module/overlay/parameters/metacopy" }
