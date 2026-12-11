@@ -8,7 +8,7 @@ on:
   pull_request: {}
   push:
     branches:
-    - main
+    - real-step
 env:
   CIGEN_SPEEDUPS: |
     set +e
